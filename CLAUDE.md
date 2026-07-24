@@ -240,6 +240,12 @@ crearlas.
 
 ## 5. El Excel del usuario y su trampa
 
+> ⚠️ **Esta rutina es un ejemplo, no la que el usuario entrena hoy.** Sirve como
+> caso real para probar el importador —trae la corrupción de fechas, los nombres
+> duplicados y las técnicas de intensidad—, pero no la des por vigente ni
+> siembres la BD con ella como si fuera la rutina activa. La de verdad entrará
+> por la pantalla de importación de la Fase 3.
+
 Fichero original: `Copia_de_Entreno_salud.xlsx`, hoja `Hoja 1`. La segunda hoja
 (`Copia de Hoja 1`) es un borrador desordenado: **ignórala**.
 
@@ -270,7 +276,8 @@ Sobrevivieron como texto `15-20`, `12-15` y `Máx`, porque no eran fechas válid
 porque el usuario seguirá editando el fichero en Sheets y el bug reaparecerá.
 
 `routine-seed.json` ya contiene los 6 días y 45 ejercicios con los rangos corregidos.
-Úsalo para sembrar la BD y como fixture de los tests del importador.
+Úsalo como **fixture de los tests del importador** y, si hace falta, como datos de
+prueba en desarrollo. No como la rutina activa del usuario (ver el aviso de arriba).
 
 ### Columna "Int"
 
@@ -287,6 +294,17 @@ muestra como etiqueta discreta junto al ejercicio. No afectan a la progresión.
 Rotación, no días fijos de la semana. El día propuesto es
 `(orden del último día completado % díasDelCiclo) + 1`. Siempre editable: si el
 usuario quiere saltarse uno, puede elegir otro día a mano.
+
+**Un ciclo dura más de una semana.** El usuario entrena unas 3 veces por semana,
+así que una rutina de 6 días tarda **unas dos semanas** en completarse, y un
+ejercicio concreto vuelve a tocar cada ~2 semanas.
+
+Esto no afecta a la fórmula de rotación —que es agnóstica al calendario a
+propósito— pero condiciona todo lo que se mida "por semana". Tenlo presente en
+§6.4 (cuántas sesiones tarda en detectarse un estancamiento) y en §6.7 y §6.8
+(el volumen semanal oscila si el ciclo no encaja en la semana). El número de
+sesiones por semana **no es fijo**: unas semanas son 2 y otras 4, así que no lo
+codifiques como constante ni asumas que el ciclo dura exactamente 14 días.
 
 ### 6.2 Peso precargado
 

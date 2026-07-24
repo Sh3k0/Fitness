@@ -6,7 +6,7 @@
 |---|---|
 | `CLAUDE.md` | Contexto permanente. Claude Code lo lee solo, en cada sesión. Stack, diseño, modelo de datos y reglas de negocio. |
 | `ROADMAP.md` | Las 9 fases del proyecto. Se va marcando lo hecho. |
-| `routine-seed.json` | Tu rutina real (6 días, 45 ejercicios) ya parseada y con los rangos de reps arreglados. Sirve para sembrar la base de datos y como fixture de los tests del importador. |
+| `routine-seed.json` | Una rutina de ejemplo (6 días, 45 ejercicios) ya parseada y con los rangos de reps arreglados. Fixture de los tests del importador y datos de prueba — **no** es la rutina que entrenas ahora. |
 
 ## Pasos
 

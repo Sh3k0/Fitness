@@ -6,7 +6,8 @@ sitio, sustituyendo a dos apps Android. Un solo usuario, coste cero.
 - **`CLAUDE.md`** — contexto permanente: stack, diseño, modelo de datos y reglas
   de negocio. Léelo antes de tocar nada.
 - **`ROADMAP.md`** — las 9 fases del proyecto y su estado.
-- **`routine-seed.json`** — la rutina real ya parseada (6 días, 45 ejercicios).
+- **`routine-seed.json`** — una rutina de ejemplo ya parseada (6 días, 45
+  ejercicios). Fixture de los tests del importador, no la rutina activa.
 
 ## Estado
 
