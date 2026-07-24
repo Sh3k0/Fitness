@@ -1,0 +1,447 @@
+{
+  "routineName": "Entreno salud",
+  "daysPerCycle": 6,
+  "days": [
+    {
+      "order": 1,
+      "name": "Dia 1",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Leg Press Calf Raise",
+          "targetSets": 3,
+          "repMin": 15,
+          "repMax": 20,
+          "isAmrap": false,
+          "intensityTechnique": "LP"
+        },
+        {
+          "order": 2,
+          "name": "Seated Leg Curl",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": "LP last"
+        },
+        {
+          "order": 3,
+          "name": "Leg Extension",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 4,
+          "name": "Hack Squat",
+          "targetSets": 2,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 5,
+          "name": "Smith split squat",
+          "targetSets": 2,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Abductor Machine",
+          "targetSets": 2,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Abs Cable Crunch",
+          "targetSets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Dia 2",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Machine Lateral Raise",
+          "targetSets": 2,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 2,
+          "name": "Cuffed Lateral Raise",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 3,
+          "name": "Lat Pulldown (Triangle)",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 4,
+          "name": "T-Bar Row",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": "LS Kelso"
+        },
+        {
+          "order": 5,
+          "name": "Pullover",
+          "targetSets": 2,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Machine Incline Press",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Machine Flat Press",
+          "targetSets": 2,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 8,
+          "name": "Pec Deck",
+          "targetSets": 2,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "name": "Dia 3",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Leg Press Calf Raise",
+          "targetSets": 3,
+          "repMin": 15,
+          "repMax": 20,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 2,
+          "name": "Hip Thrust",
+          "targetSets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 3,
+          "name": "Lying Leg Curl",
+          "targetSets": 2,
+          "repMin": 10,
+          "repMax": 12,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 4,
+          "name": "Belt Romanian Deadlift",
+          "targetSets": 2,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 5,
+          "name": "Leg Extension",
+          "targetSets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Hack Squat",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Bayesian curl",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 8,
+          "name": "Overhead Triceps Extension",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "name": "Dia 4",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Machine Lateral Raise",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 2,
+          "name": "DB Lateral Raise",
+          "targetSets": 2,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 3,
+          "name": "Lats Machine Row",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": "3LP"
+        },
+        {
+          "order": 4,
+          "name": "Chest Supported Row",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": "LS Kelso"
+        },
+        {
+          "order": 5,
+          "name": "Incline Machine Press",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Pec Deck",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Clown curl",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Dia 5",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Leg Press Calf Raise",
+          "targetSets": 4,
+          "repMin": 15,
+          "repMax": 20,
+          "isAmrap": false,
+          "intensityTechnique": "LP"
+        },
+        {
+          "order": 2,
+          "name": "Abductor Machine",
+          "targetSets": 2,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 3,
+          "name": "Hip thrust",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 4,
+          "name": "Seated Leg Curl",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 5,
+          "name": "Leg Extension",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Hack Squat",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Sissy Hack Squat",
+          "targetSets": 2,
+          "repMin": null,
+          "repMax": null,
+          "isAmrap": true,
+          "intensityTechnique": null
+        },
+        {
+          "order": 8,
+          "name": "Abs Cable Crunch",
+          "targetSets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Dia 6",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Machine Lateral Raise",
+          "targetSets": 2,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 2,
+          "name": "Cuffed Lateral Raise",
+          "targetSets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 3,
+          "name": "Lat Pulldown",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": "2LP"
+        },
+        {
+          "order": 4,
+          "name": "T-Bar Row",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": "LS Kelso"
+        },
+        {
+          "order": 5,
+          "name": "HS Machine Press",
+          "targetSets": 3,
+          "repMin": 6,
+          "repMax": 8,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 6,
+          "name": "Pec Deck",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        },
+        {
+          "order": 7,
+          "name": "Tricep Pressdown",
+          "targetSets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "isAmrap": false,
+          "intensityTechnique": null
+        }
+      ]
+    }
+  ]
+}
