@@ -13,21 +13,30 @@ anterior está cerrada y desplegada.
 
 Objetivo: repo vacío desplegado en Vercel con login funcionando.
 
-- [ ] `create-next-app` con TypeScript, Tailwind y App Router.
-- [ ] Tokens de diseño de `CLAUDE.md` §3 en `globals.css`
+- [x] `create-next-app` con TypeScript, Tailwind y App Router.
+- [x] Tokens de diseño de `CLAUDE.md` §3 en `globals.css`
       (colores, Inter, números tabulares, dark mode, foco visible, reduced-motion).
       Nota: con Tailwind 4 la configuración es CSS-first, no hay `tailwind.config.ts`.
-- [ ] Proyecto en Supabase, `DATABASE_URL` en `.env.local`.
-- [ ] Prisma con el esquema completo de `CLAUDE.md` §4. `prisma db push`.
-- [ ] Auth.js v5 con Credentials + bcrypt. Página `/login`.
-- [ ] Script `scripts/create-user.ts` para dar de alta al único usuario (no hay
+- [ ] Proyecto en Supabase, `DATABASE_URL` en `.env.local`. ← **te toca a ti**
+- [x] Prisma con el esquema completo de `CLAUDE.md` §4. `prisma db push`.
+      Verificado contra un Postgres 16 local: 9 tablas y el array de enum
+      `MuscleGroup[]` creados correctamente.
+- [x] Auth.js v5 con Credentials + bcrypt. Página `/login`.
+- [x] Script `scripts/create-user.ts` para dar de alta al único usuario (no hay
       registro público en la interfaz).
-- [ ] Middleware que protege todo salvo `/login`.
-- [ ] Layout base: navegación inferior de dos pestañas (Peso · Entreno), estilo iOS.
-- [ ] Desplegado en Vercel con las variables de entorno puestas.
+- [x] Middleware que protege todo salvo `/login`.
+      En Next 16 el fichero se llama `proxy.ts`; la sesión se revalida además en
+      el layout, porque la comprobación del proxy es optimista.
+- [x] Layout base: navegación inferior de dos pestañas (Peso · Entreno), estilo iOS.
+- [ ] Desplegado en Vercel con las variables de entorno puestas. ← **te toca a ti**
 
 **Hecho cuando:** puedo entrar con mi email y contraseña desde el móvil y ver dos
 pestañas vacías.
+
+> Estado: todo lo verificable sin cuentas externas está hecho y probado en local
+> (login correcto e incorrecto, protección de rutas, sesión persistente tras
+> recargar, claro y oscuro). Quedan las dos casillas que dependen de tus cuentas
+> de Supabase y Vercel.
 
 ---
 

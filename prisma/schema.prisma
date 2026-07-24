@@ -1,0 +1,179 @@
+// Esquema de Fit Tracker. La versión comentada y razonada está en CLAUDE.md §4.
+//
+// Decisión estructural que sostiene media app: el historial de series cuelga del
+// catálogo canónico `Exercise`, no de la rutina. Ver CLAUDE.md §6.5 y §6.9 antes
+// de tocar las relaciones de `SetLog`.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+
+  weighIns  WeighIn[]
+  exercises Exercise[]
+  routines  Routine[]
+  sessions  WorkoutSession[]
+  pushSubs  PushSubscription[]
+}
+
+/// Un pesaje leído a mano de la báscula
+model WeighIn {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date         DateTime @default(now())
+  weightKg     Float
+  bodyFatPct   Float?
+  muscleMassKg Float?
+  boneMassKg   Float?
+  waterPct     Float?
+  visceralFat  Float?
+  bmr          Int?
+  bmi          Float?
+  proteinPct   Float?
+  metabolicAge Int?
+  note         String?
+
+  @@index([userId, date])
+}
+
+/// Catálogo canónico. Ancla del historial entre ciclos y rutinas.
+model Exercise {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+
+  /// nombre en minúsculas y sin acentos, para deduplicar en la importación
+  normalizedName String
+
+  /// incremento por defecto que propone la app al subir peso (kg)
+  defaultIncrementKg Float @default(2.5)
+
+  /// músculo principal — cuenta como 1 serie de volumen
+  primaryMuscle MuscleGroup
+
+  /// músculos secundarios — cuentan como 0,5 series cada uno
+  secondaryMuscles MuscleGroup[]
+
+  routineExercises RoutineExercise[]
+  setLogs          SetLog[]
+
+  @@unique([userId, normalizedName])
+}
+
+enum MuscleGroup {
+  CUADRICEPS
+  ISQUIOSURALES
+  GLUTEOS
+  GEMELOS
+  ADUCTORES
+  ABDUCTORES
+  PECHO
+  DORSAL
+  TRAPECIO_ROMBOIDES
+  DELTOIDE_ANTERIOR
+  DELTOIDE_LATERAL
+  DELTOIDE_POSTERIOR
+  BICEPS
+  TRICEPS
+  ABDOMINALES
+  ANTEBRAZO
+  LUMBAR
+}
+
+/// Un mesociclo. Puede durar 1–5 semanas, lo decide el usuario.
+model Routine {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  days RoutineDay[]
+}
+
+model RoutineDay {
+  id        String  @id @default(cuid())
+  routineId String
+  routine   Routine @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  name      String // "Día 1", "Día 2"...
+  order     Int // 1..6, define la rotación
+
+  exercises RoutineExercise[]
+  sessions  WorkoutSession[]
+}
+
+model RoutineExercise {
+  id         String     @id @default(cuid())
+  dayId      String
+  day        RoutineDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise   @relation(fields: [exerciseId], references: [id])
+
+  order      Int
+  targetSets Int
+  repMin     Int? // null si isAmrap
+  repMax     Int? // null si isAmrap
+  isAmrap    Boolean @default(false) // "Máx" en el Excel
+
+  intensityTechnique String? // "LP", "LP last", "LS Kelso", "3LP", "2LP"
+
+  setLogs SetLog[]
+}
+
+model WorkoutSession {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayId     String
+  day       RoutineDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  date      DateTime   @default(now())
+  completed Boolean    @default(false)
+
+  setLogs SetLog[]
+
+  @@index([userId, date])
+}
+
+model SetLog {
+  id        String         @id @default(cuid())
+  sessionId String
+  session   WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  /// referencia canónica: así el historial sobrevive a cambios de rutina
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+
+  /// contexto dentro de la rutina en la que se hizo (puede quedar huérfano).
+  /// Si no coincide con exercise.id, la serie fue una sustitución (CLAUDE.md §6.9).
+  routineExerciseId String?
+  routineExercise   RoutineExercise? @relation(fields: [routineExerciseId], references: [id], onDelete: SetNull)
+
+  setNumber Int
+  weightKg  Float
+  reps      Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([exerciseId, createdAt])
+}
+
+model PushSubscription {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint String @unique
+  p256dh   String
+  auth     String
+}
