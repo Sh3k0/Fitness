@@ -5,7 +5,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../app/generated/prisma/client";
 
 // En desarrollo Next recarga los módulos en cada cambio. Sin este singleton,
-// cada recarga abriría un pool nuevo y Supabase agotaría las conexiones.
+// cada recarga abriría un pool nuevo y se agotarían las conexiones del proveedor.
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
@@ -14,7 +14,7 @@ function createClient() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error(
-      "Falta DATABASE_URL. Cópiala de Supabase a .env.local (ver docs/EMPEZAR-AQUI.md).",
+      "Falta DATABASE_URL en .env.local. Ver docs/DESPLIEGUE.md.",
     );
   }
 

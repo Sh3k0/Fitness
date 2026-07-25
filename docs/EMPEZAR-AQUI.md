@@ -26,12 +26,12 @@
 
 ## Antes de la Fase 0, ten a mano
 
-- Cuenta en **Supabase** (gratis) → te dará la `DATABASE_URL`.
+- Cuenta en **Neon** (gratis, sin tarjeta) → te dará la `DATABASE_URL`.
 - Cuenta en **Vercel** (gratis), conectada a tu GitHub.
 - `NEXTAUTH_SECRET`: genérala con `openssl rand -base64 32`.
 - Las VAPID keys no hacen falta hasta la Fase 7: `npx web-push generate-vapid-keys`.
 
-> Los pasos concretos de Supabase y Vercel, con las trampas de la cadena de
+> Los pasos concretos de Neon y Vercel, con las trampas de la cadena de
 > conexión, están en **[DESPLIEGUE.md](DESPLIEGUE.md)**.
 
 ## Dos avisos que te ahorrarán tiempo

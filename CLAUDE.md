@@ -29,7 +29,7 @@ Restricción dura: **coste cero**. Nada de servidores de pago.
 |---|---|
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript |
 | Estilos | Tailwind CSS 4 |
-| BD | Postgres en Supabase (free tier) |
+| BD | Postgres gestionado en Neon (free tier) |
 | ORM | Prisma 7 |
 | Auth | Auth.js v5 (`next-auth@beta`), provider Credentials (email + contraseña, bcrypt) |
 | Push | Web Push API (VAPID) + service worker propio |
@@ -50,7 +50,14 @@ que hay que tener presentes:
   tokens del §3 viven en `@theme` dentro de `app/globals.css`.
 - **Auth.js v5 está en beta** (`next-auth@5.0.0-beta.x`). Es la opción de facto para
   App Router, pero es beta de verdad: fija la versión y no actualices a ciegas.
-- **Prisma 7** exige `output` explícito en el generador y usa `prisma.config.ts`.
+- **Prisma 7** exige `output` explícito en el generador, usa `prisma.config.ts` y
+  **obliga a pasar un driver adapter**: `new PrismaClient()` a secas ya no
+  conecta. Ver `lib/prisma.ts`.
+- **El proveedor de base de datos es intercambiable.** Se usa Neon, pero nada del
+  código lo sabe: es solo `DATABASE_URL`. El plan original decía Supabase y se
+  cambió porque su plan gratuito pausa el proyecto tras 7 días sin actividad y
+  hay que reactivarlo a mano — mal asunto para una app que se abre en el
+  gimnasio. Si algún día conviene volver, es cambiar esa variable.
 - Next 15+ hace **asíncronos** `params`, `searchParams`, `cookies()` y `headers()`.
   Cualquier ejemplo de la web escrito para Next 14 fallará aquí si no los espera.
 

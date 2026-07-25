@@ -17,7 +17,8 @@ Objetivo: repo vacío desplegado en Vercel con login funcionando.
 - [x] Tokens de diseño de `CLAUDE.md` §3 en `globals.css`
       (colores, Inter, números tabulares, dark mode, foco visible, reduced-motion).
       Nota: con Tailwind 4 la configuración es CSS-first, no hay `tailwind.config.ts`.
-- [ ] Proyecto en Supabase, `DATABASE_URL` en `.env.local`. ← **te toca a ti**
+- [ ] Base de datos Postgres (Neon), `DATABASE_URL` en `.env.local`.
+      ← **te toca a ti**, ver `docs/DESPLIEGUE.md`
 - [x] Prisma con el esquema completo de `CLAUDE.md` §4. `prisma db push`.
       Verificado contra un Postgres 16 local: 9 tablas y el array de enum
       `MuscleGroup[]` creados correctamente.
@@ -36,7 +37,7 @@ pestañas vacías.
 > Estado: todo lo verificable sin cuentas externas está hecho y probado en local
 > (login correcto e incorrecto, protección de rutas, sesión persistente tras
 > recargar, claro y oscuro). Quedan las dos casillas que dependen de tus cuentas
-> de Supabase y Vercel.
+> de Neon y Vercel.
 
 ---
 

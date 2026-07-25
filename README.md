@@ -12,7 +12,8 @@ sitio, sustituyendo a dos apps Android. Un solo usuario, coste cero.
 ## Estado
 
 Fases 0 (cimientos) y 1 (módulo báscula) construidas y verificadas en local.
-Falta conectar Supabase y desplegar en Vercel: **[docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)**.
+Falta conectar la base de datos y desplegar en Vercel:
+**[docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)**.
 
 ## Puesta en marcha
 
@@ -24,9 +25,12 @@ npm run create-user -- tu@email.com 'tu contraseña'
 npm run dev
 ```
 
-Para la `DATABASE_URL` de Supabase, **usa la cadena del session pooler (puerto
-5432), no la conexión directa** — esta última solo resuelve por IPv6. El porqué
-y el resto de trampas, en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+La base de datos es Postgres en [Neon](https://neon.com) (gratis, sin tarjeta).
+En local usa su cadena **directa**; la que lleva `-pooler` es para Vercel. El
+porqué, en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
+Nada del código está atado a Neon: cambiar de proveedor es cambiar
+`DATABASE_URL`.
 
 No hay registro público: el único usuario se da de alta con `create-user`.
 

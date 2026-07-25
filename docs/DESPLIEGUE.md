@@ -1,116 +1,102 @@
-# Poner Fit Tracker en marcha: Supabase + Vercel
+# Poner Fit Tracker en marcha: Neon + Vercel
 
-Guía para dejar la app funcionando en el móvil. Las dos cosas son gratis y no
-piden tarjeta.
+Guía para dejar la app funcionando en el móvil. Las dos cosas son gratis y
+ninguna pide tarjeta.
 
-Cuenta con **20–30 minutos** la primera vez. El paso donde se atasca todo el
-mundo es elegir la cadena de conexión (§3): si lees solo una sección, que sea esa.
+Cuenta con **15–20 minutos** la primera vez.
 
 ---
 
 ## 0. Si vienes de Firebase, esto es distinto
 
-| Firebase | Supabase (aquí) |
+| Firebase | Aquí |
 |---|---|
 | Un SDK en el cliente habla con la base de datos | **El navegador nunca toca la base de datos.** Solo el servidor de Next se conecta |
 | Las reglas de seguridad protegen los datos | La protección la hace nuestro código: sesión + filtro por `userId` |
 | Configuras el SDK con un objeto de claves | Configuras **una cadena de conexión** de Postgres |
 | `firestore.collection(...)` | SQL, a través de Prisma |
 
-Consecuencia práctica: **de todo lo que Supabase te ofrezca, aquí solo necesitas
-la cadena de conexión.** La `anon key`, la `service_role key` y el apartado de
-Authentication no se usan en este proyecto — tenemos nuestro propio login. Si un
-tutorial de internet te dice que copies la `anon key`, ese tutorial es para otra
-arquitectura.
+Consecuencia práctica: de todo lo que te ofrezca el proveedor, aquí **solo
+necesitas la cadena de conexión**. No hay claves de API, ni SDK de cliente, ni
+reglas que escribir.
 
-Y algo que en Firebase no existe: Postgres tiene un número limitado de
-conexiones simultáneas. De ahí el lío de los *poolers* del paso 3.
+Y algo que en Firebase no existe: Postgres tiene un número limitado de conexiones
+simultáneas. De ahí que haya dos cadenas y no una (§2).
 
----
+### Por qué Neon y no Supabase
 
-## 1. Crear el proyecto en Supabase
+Los dos son Postgres gestionado y gratis, y a la app le da igual: es la misma
+`DATABASE_URL`. Se eligió Neon por dos motivos concretos:
 
-1. Entra en [supabase.com](https://supabase.com) y crea una cuenta.
-2. **New project**. Ponle nombre (`fit-tracker`), elige la región más cercana
-   (para España, `West EU (Ireland)` o `Central EU (Frankfurt)`).
-3. Supabase genera una **contraseña de base de datos**.
+- **Supabase pausa los proyectos gratuitos tras 7 días sin actividad en la base
+  de datos**, y hay que reactivarlos a mano desde su panel. Para esta app es
+  malo: vuelves de dos semanas de vacaciones, abres la app en el gimnasio entre
+  series, y está muerta. Neon en cambio **suspende** el cómputo y lo **despierta
+  sola** en la siguiente petición.
+- La conexión directa de Supabase solo resuelve por **IPv6** salvo que pagues el
+  add-on de IPv4. Si tu conexión no tiene IPv6, falla con un error que no
+  menciona IPv6 por ningún lado. Neon no tiene ese problema.
 
-> ⚠️ **Guarda esa contraseña ahora, en tu gestor de contraseñas.** No se vuelve a
-> mostrar. Se puede regenerar, pero entonces hay que cambiarla en `.env.local` y
-> en Vercel, y es un rato tonto.
->
-> Si la contraseña lleva caracteres raros (`@`, `:`, `/`, `#`), tendrás que
-> codificarlos al meterla en la URL. Te ahorras el problema pidiendo a Supabase
-> una contraseña solo con letras y números.
-
-El proyecto tarda un par de minutos en aprovisionarse.
+Si algún día prefieres cambiar de proveedor (Supabase, Vercel Postgres, uno
+propio), es **solo la `DATABASE_URL`**: no hay nada en el código atado a Neon.
 
 ---
 
-## 2. Aplicar el esquema
+## 1. Crear la base de datos
 
-Cuando esté listo, Supabase te da una base de datos **vacía**. Nuestras 9 tablas
-las crea Prisma a partir de `prisma/schema.prisma`. No hay que escribir SQL ni
-tocar el editor de tablas del panel.
+1. Entra en [neon.com](https://neon.com) y crea una cuenta (vale la de GitHub).
+   No pide tarjeta.
+2. **Create project**. Nombre `fit-tracker`, y elige la región más cercana
+   (para España, `Europe (Frankfurt)`).
+3. Al terminar te enseña la cadena de conexión. **Cópiala con el botón**, no la
+   escribas a mano.
 
-Antes, hay que elegir bien la cadena de conexión.
+Y ya. No hay que crear tablas ni tocar nada más en el panel: de eso se encarga
+Prisma en el paso 3.
 
 ---
 
-## 3. La cadena de conexión: hay tres, y no dan igual
+## 2. Las dos cadenas de conexión
 
-En el panel, arriba, botón **Connect**. Verás tres cadenas. Se parecen mucho y
-hacen cosas distintas:
+En el panel de Neon, en **Connect**, hay un interruptor de **Connection
+pooling**. Según cómo esté, te da una cadena u otra, y se diferencian en una sola
+cosa: la palabra **`-pooler`** en el host.
 
-| Cadena | Puerto | Para qué la usamos |
+```
+Directa:  postgresql://...@ep-algo-1234.eu-central-1.aws.neon.tech/neondb?sslmode=require
+Pooled:   postgresql://...@ep-algo-1234-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require
+                                        ↑↑↑↑↑↑↑
+```
+
+| Cadena | Dónde va | Por qué |
 |---|---|---|
-| **Session pooler** | 5432 | **Tu `.env.local`**: `prisma db push` y `create-user` |
-| **Transaction pooler** | 6543 | **Vercel** |
-| **Direct connection** | 5432 | **Nada.** Ver abajo |
+| **Directa** (sin `-pooler`) | Tu `.env.local` | Crear tablas necesita una conexión completa |
+| **Pooled** (con `-pooler`) | Vercel | Cada petición serverless abre una conexión; sin pooler se agotan |
 
-### Por qué la conexión directa no sirve
+No es una manía de Neon: es la misma distinción que hacen todos los Postgres
+gestionados. La diferencia aquí es que **las dos funcionan por IPv4** y se
+distinguen a simple vista.
 
-Parece la opción obvia — es la más simple — y es la que más tiempo hace perder:
-
-**El host directo (`db.[REF].supabase.co`) solo resuelve a IPv6.** Si tu conexión
-a internet no tiene IPv6, falla. Y falla con un `Can't reach database server` que
-no menciona IPv6 por ningún lado, así que te pasas media hora revisando la
-contraseña. Que sea accesible por IPv4 es un add-on de pago que no está en el
-plan gratuito.
-
-Los dos *poolers* (`...pooler.supabase.com`) funcionan por IPv4 en todos los
-planes. Por eso usamos esos, siempre.
-
-### Por qué dos poolers distintos
-
-- **Session (5432)**: te da una conexión completa, con todas las funciones de
-  Postgres. Hace falta para crear tablas (`prisma db push`).
-- **Transaction (6543)**: reaprovecha conexiones de forma agresiva. Es lo
-  adecuado para Vercel, donde cada petición puede arrancar una instancia nueva y
-  agotarías el límite de conexiones en un rato.
-
-> Si has leído en algún sitio que el 6543 vale para modo sesión: eso se retiró en
-> **febrero de 2025**. Hoy 6543 es solo modo transacción.
-
-**Copia las cadenas del panel con el botón de copiar, no las escribas a mano.**
-El usuario del pooler es `postgres.[REF]`, no `postgres` — es un error muy fácil
-de cometer y da un `password authentication failed` que parece de contraseña.
+> Si ves en algún tutorial que hay que añadir `?pgbouncer=true` a la cadena
+> pooled: eso es para el motor propio de Prisma. Este proyecto usa el adaptador
+> `@prisma/adapter-pg`, que no lo necesita. Ponerlo tampoco rompe nada
+> (comprobado: `pg` lo ignora), pero no hace falta.
 
 ---
 
-## 4. Configurar el proyecto en local
+## 3. Configurar el proyecto en local
 
-Copia la plantilla y rellénala:
+Copia la plantilla:
 
 ```bash
 cp .env.example .env.local
 ```
 
-En `.env.local`:
+Y rellena en `.env.local`:
 
 ```bash
-# La del SESSION pooler, puerto 5432
-DATABASE_URL="postgresql://postgres.[REF]:[CONTRASEÑA]@aws-0-[REGION].pooler.supabase.com:5432/postgres"
+# La cadena DIRECTA, la que NO lleva "-pooler"
+DATABASE_URL="postgresql://...@ep-algo-1234.eu-central-1.aws.neon.tech/neondb?sslmode=require"
 
 NEXTAUTH_URL="http://localhost:3000"
 ```
@@ -122,7 +108,7 @@ openssl rand -base64 32
 ```
 
 y lo pones en `NEXTAUTH_SECRET`. (Auth.js v5 acepta también `AUTH_SECRET`; son
-alias del mismo valor y basta con **una** de las dos — comprobado.)
+alias y basta con **una** de las dos — comprobado.)
 
 Ahora crea las tablas y tu usuario:
 
@@ -131,29 +117,29 @@ npx prisma db push
 npm run create-user -- tu@email.com 'tu contraseña'
 ```
 
-`db push` debe decir *"Your database is now in sync with your Prisma schema"*. Si
-quieres verlas, en el panel de Supabase → **Table Editor** aparecerán las 9.
+`db push` debe decir *"Your database is now in sync with your Prisma schema"*. En
+el panel de Neon, en **Tables**, aparecerán las 9.
 
 No hay pantalla de registro a propósito: esta app tiene un solo usuario, y una
 pantalla de alta pública sería una puerta abierta sin ninguna ventaja.
 
 ---
 
-## 5. Comprobar antes de desplegar
+## 4. Comprobar antes de desplegar
 
 ```bash
 npm run dev
 ```
 
 Abre `http://localhost:3000`, entra con tus credenciales y registra un pesaje de
-prueba. Compruébalo en el **Table Editor** de Supabase: la fila está ahí.
+prueba. Compruébalo en **Tables** en el panel de Neon: la fila está ahí.
 
-**Si esto no funciona, no sigas al paso 6.** Un fallo aquí es de la base de
+**Si esto no funciona, no sigas al paso 5.** Un fallo aquí es de la base de
 datos, y en Vercel lo tendrás igual pero con menos información para depurarlo.
 
 ---
 
-## 6. Desplegar en Vercel
+## 5. Desplegar en Vercel
 
 1. [vercel.com](https://vercel.com), entra con tu cuenta de GitHub.
 2. **Add New → Project** e importa este repositorio.
@@ -162,12 +148,12 @@ datos, y en Vercel lo tendrás igual pero con menos información para depurarlo.
 
 | Variable | Valor |
 |---|---|
-| `DATABASE_URL` | La del **transaction pooler**, puerto **6543** |
+| `DATABASE_URL` | La cadena **pooled**, la que lleva `-pooler` |
 | `NEXTAUTH_SECRET` | El mismo que generaste antes |
 | `NEXTAUTH_URL` | `https://tu-proyecto.vercel.app` |
 
-Tres, y ya está. No hace falta `AUTH_TRUST_HOST`: Auth.js lo activa solo cuando
-detecta la variable `VERCEL`, que Vercel define por su cuenta.
+Tres, y ya está. No hace falta `AUTH_TRUST_HOST`: Auth.js lo activa solo al
+detectar la variable `VERCEL`, que Vercel define por su cuenta.
 
 > Marca las tres para **Production, Preview y Development**. `lib/prisma.ts` crea
 > el cliente al cargar el módulo, así que `DATABASE_URL` tiene que existir
@@ -180,18 +166,23 @@ qué dominio te ha dado Vercel, corrígela y vuelve a desplegar.
 
 Cuando termine, abre la URL en el móvil y entra. Ya lo tienes.
 
+> Neon tiene también una integración con Vercel que sincroniza las variables
+> sola. Funciona, pero define sus propios nombres (`POSTGRES_URL` y compañía) y
+> luego hay que mapearlos. Para tres variables, ponerlas a mano es más rápido y
+> se entiende mejor.
+
 ---
 
-## 7. Cuando algo falle
+## 6. Cuando algo falle
 
 **`Can't reach database server`**
-Casi siempre es la conexión directa y el IPv6. Comprueba que tu `DATABASE_URL`
-contiene `pooler.supabase.com` y no `db.[REF].supabase.co`.
+Comprueba que copiaste la cadena entera, incluido el `?sslmode=require` del
+final. Neon exige TLS.
 
-**`password authentication failed for user "postgres"`**
-Fíjate en el usuario: en las cadenas del pooler es `postgres.[REF]`, con el punto
-y la referencia del proyecto. Si es solo `postgres`, has copiado la directa. Y si
-tu contraseña tiene `@`, `:`, `/` o `#`, hay que codificarlos en la URL.
+**La primera petición del día tarda unos segundos**
+Es normal y es el precio del plan gratuito: Neon suspende el cómputo tras 5
+minutos de inactividad y lo despierta al llegar una petición. Despierta sola, no
+hay que tocar nada.
 
 **El build de Vercel falla con `Cannot find module './generated/prisma/client'`**
 Falta el script `postinstall` en `package.json`. Está puesto, pero si alguien lo
@@ -199,12 +190,12 @@ quita, esto es lo que pasa: el cliente de Prisma se genera, no se versiona, y si
 ese script Vercel nunca lo genera.
 
 **Errores de *prepared statements* en producción**
-Es cosa del pooler de transacción. Cambia la `DATABASE_URL` de Vercel al session
-pooler (5432). Para un solo usuario la diferencia de escalabilidad da igual.
+Es cosa de la cadena pooled. Cambia la `DATABASE_URL` de Vercel a la directa.
+Para un solo usuario la diferencia de conexiones no importa.
 
-**El proyecto de Supabase se ha pausado**
-El plan gratuito pausa los proyectos tras una semana sin actividad. Se reactiva
-desde el panel con un botón. Si vas a estar sin usarlo, cuenta con ese paso.
+**`prisma db push` se queda colgado o falla raro**
+Asegúrate de estar usando la cadena **directa** y no la pooled. Las operaciones
+de esquema necesitan una conexión completa.
 
 ---
 
