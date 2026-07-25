@@ -12,7 +12,7 @@ sitio, sustituyendo a dos apps Android. Un solo usuario, coste cero.
 ## Estado
 
 Fases 0 (cimientos) y 1 (módulo báscula) construidas y verificadas en local.
-Falta conectar Supabase y desplegar en Vercel — ver `docs/EMPEZAR-AQUI.md`.
+Falta conectar Supabase y desplegar en Vercel: **[docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)**.
 
 ## Puesta en marcha
 
@@ -23,6 +23,10 @@ npx prisma db push             # crea las tablas
 npm run create-user -- tu@email.com 'tu contraseña'
 npm run dev
 ```
+
+Para la `DATABASE_URL` de Supabase, **usa la cadena del session pooler (puerto
+5432), no la conexión directa** — esta última solo resuelve por IPv6. El porqué
+y el resto de trampas, en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 No hay registro público: el único usuario se da de alta con `create-user`.
 
