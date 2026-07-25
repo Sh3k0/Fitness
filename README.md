@@ -11,8 +11,8 @@ sitio, sustituyendo a dos apps Android. Un solo usuario, coste cero.
 
 ## Estado
 
-Fase 0 (cimientos) construida y verificada en local. Falta conectar Supabase y
-desplegar en Vercel — ver `docs/EMPEZAR-AQUI.md`.
+Fases 0 (cimientos) y 1 (módulo báscula) construidas y verificadas en local.
+Falta conectar Supabase y desplegar en Vercel — ver `docs/EMPEZAR-AQUI.md`.
 
 ## Puesta en marcha
 
@@ -33,6 +33,7 @@ No hay registro público: el único usuario se da de alta con `create-user`.
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Build de producción (incluye TypeScript) |
 | `npm run lint` | ESLint |
+| `npm test` | Tests unitarios (Vitest) |
 | `npm run create-user -- <email> <contraseña>` | Alta o cambio de contraseña del usuario |
 | `npx prisma db push` | Sincroniza el esquema con la base de datos |
 | `npx prisma generate` | Regenera el cliente tras tocar el esquema |

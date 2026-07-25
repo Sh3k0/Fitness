@@ -44,23 +44,33 @@ pestañas vacías.
 
 Objetivo: el MVP real. Sustituye a la primera app Android.
 
-- [ ] Formulario de pesaje. Solo `weightKg` es obligatorio; el resto opcionales:
+- [x] Formulario de pesaje. Solo `weightKg` es obligatorio; el resto opcionales:
       grasa %, masa muscular, masa ósea, agua %, grasa visceral, metabolismo basal,
       IMC, proteína %, edad metabólica.
       Teclado numérico decimal en móvil (`inputMode="decimal"`).
       Fecha por defecto hoy, editable.
-- [ ] `POST`/`GET /api/weighins` con validación Zod y filtro por `userId`.
-- [ ] Listado del histórico, agrupado por mes, con la variación respecto al pesaje
+      Los 11 campos van visibles, sin plegar, para copiarlos de arriba abajo
+      mirando la báscula. Se acepta la coma decimal.
+- [x] `POST`/`GET /api/weighins` con validación Zod y filtro por `userId`.
+      También `PATCH`/`DELETE` en `/api/weighins/[id]`.
+- [x] Listado del histórico, agrupado por mes, con la variación respecto al pesaje
       anterior.
-- [ ] Editar y borrar un pesaje.
-- [ ] Pantalla de evolución: gráfica por métrica (Recharts), selector de rango
+- [x] Editar y borrar un pesaje. El borrado pide confirmación.
+- [x] Pantalla de evolución: gráfica por métrica (Recharts), selector de rango
       (30 días / 3 meses / 1 año / todo).
-- [ ] **Medias semanales** — el usuario ya las tenía en su app anterior y las
+- [x] **Medias semanales** — el usuario ya las tenía en su app anterior y las
       quiere. Media móvil de 7 días superpuesta a la línea de peso: es lo que
       quita el ruido del día a día.
-- [ ] Estado vacío que invite a registrar el primer pesaje, no un hueco en blanco.
+      Ventana de calendario, no de número de mediciones, porque el usuario se
+      pesa 2–3 veces por semana. Se interrumpe donde solo hay un pesaje en la
+      ventana, en vez de dibujar una tendencia inventada.
+- [x] Estado vacío que invite a registrar el primer pesaje, no un hueco en blanco.
 
 **Hecho cuando:** puedo dejar de usar la app antigua de peso.
+
+> Estado: construido y verificado en local (27 tests unitarios, 13 de API y 11
+> de navegador). Falta que la app esté desplegada para usarla de verdad desde el
+> móvil, que depende de las casillas pendientes de la Fase 0.
 
 ---
 

@@ -27,6 +27,12 @@ export default auth((req) => {
 });
 
 export const config = {
-  // Todo salvo las rutas de auth, los estáticos y los iconos.
-  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico|manifest).*)"],
+  // Navegación de páginas, nada más.
+  //
+  // `/api` queda **fuera a propósito**. Redirigir una llamada de API al HTML de
+  // login le devuelve un 200 con una página dentro, y quien la hizo cree que ha
+  // ido bien. Cada route handler comprueba la sesión por su cuenta y responde
+  // 401, que es lo que un cliente puede entender — y lo que necesitará la cola
+  // offline de la §9 para saber que debe reintentar.
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|manifest).*)"],
 };
